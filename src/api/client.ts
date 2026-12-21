@@ -1,6 +1,6 @@
-const BASE_URL:string="https://api.coingecko.com/api/v3";
+const BASE_URL:string="https://api.coingecko.com/api/v3/";
 type Params= Record<string,string|number|boolean>;
-const eParams: Record<number,string>={
+const ERROR_CODE: Record<number,string>={
         400:"invalid req",
         401:"authentication failed",
         403:"you dont have access",
@@ -33,7 +33,6 @@ class ApiError extends Error{
     constructor(status:number,message:string){
         super(message);
         this.status=status;
-        
     }
     get isRateLimited ():boolean {
         if(this.status===429) return true
@@ -44,5 +43,5 @@ class ApiError extends Error{
 
 export function toErrorMessage(status:number):string{
     if (status>=500) return "server error"
-    return eParams[status]??"something went wrong";
+    return ERROR_CODE[status]??"something went wrong";
 }
