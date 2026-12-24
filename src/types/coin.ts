@@ -9,7 +9,7 @@ export interface Coin {
     total_volume:number;
     high_24h:number;
     low_24h:number;
-    price_change_percent_24h:number;
+    price_change_percentage_24h:number;
 }
 
 export type ChartRange="1"|"7"|"30"|"365";
