@@ -1,18 +1,16 @@
 import React from 'react'
 import type { Coin } from '../../types/coin'
 import { CoinRow } from './CoinRow'
-
+export const headers:string[]=["Rank","Coin","Price","Change@24h","Market Cap","Volume"]
 export const CoinTable = ({coins}:{coins:Coin[]}) => {
+  
 
   return (
     <table>
         <thead>
-        <tr><th scope="col">Rank</th></tr>
-        <tr><th scope="col">Coin</th></tr>
-        <tr><th scope="col">Price</th></tr>
-        <tr><th scope="col">Change@24h</th></tr>
-        <tr><th scope="col">Market Cap</th></tr>
-        <tr><th scope="col">Volume</th></tr>
+          <tr>
+        {headers.map((c)=><th className='font-bold' scope="col">{c}</th>)}
+          </tr>
         </thead>
         <tbody>
             {

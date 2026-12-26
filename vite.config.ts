@@ -10,8 +10,9 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [
-    react(),
     tailwindcss(),
+    react(),
+    
     babel({ presets: [reactCompilerPreset()] })
   ],
 })

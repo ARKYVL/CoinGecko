@@ -27,7 +27,7 @@ export async function request<T>(path : string,params:Params={}):Promise<T> {
 }
 
 
-class ApiError extends Error{
+export class ApiError extends Error{
     name:string="ApiError";
     status:number;
     constructor(status:number,message:string){
