@@ -1,10 +1,11 @@
-import { headers } from "./CoinTable"
+
+import { headerConfig } from "./constants"
 export const CoinTableSkeleton = ({rows=10}:{rows?:number}) => {
   return (
     <table aria-busy="true">
         <thead>
             <tr>
-               {headers.map((c)=><th key={c} className='font-bold' scope="col">{c}</th>)}
+               {headerConfig.map((c)=><th key={c.label} className='font-bold' scope="col">{c.label}</th>)}
               </tr>
         </thead>
         <tbody>
@@ -12,7 +13,7 @@ export const CoinTableSkeleton = ({rows=10}:{rows?:number}) => {
                 Array.from({length:rows},(_, rowIndex)=>(
                     <tr key={rowIndex}>
                         {
-                            headers.map((header)=><td key={header}><div  className="h-4 w-full animate-pulse rounded bg-gray-200"/></td>)
+                            headerConfig.map((header)=><td key={header.label}><div  className="h-4 w-full animate-pulse rounded bg-gray-200"/></td>)
                         }
                     </tr>
                 ))

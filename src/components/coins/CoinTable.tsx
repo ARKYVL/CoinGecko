@@ -1,22 +1,28 @@
-import React from 'react'
-import type { Coin } from '../../types/coin'
+
+import type { Coin, sortType } from '../../types/coin'
 import { CoinRow } from './CoinRow'
-export const headers:string[]=["Rank","Coin","Price","Change@24h","Market Cap","Volume"]
-export const CoinTable = ({coins}:{coins:Coin[]}) => {
-  
+import { headerConfig } from './constants'
+
+export const CoinTable = ({ coins, sortKey, asc=true, onSort }: { coins: Coin[], sortKey: sortType, asc: boolean, onSort: (sortKey: sortType) => void }) => {
+
 
   return (
     <table>
-        <thead>
-          <tr>
-        {headers.map((c)=><th className='font-bold' scope="col">{c}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-            {
-                coins.map((coin)=><CoinRow key={coin.id} coin={coin}/>)
-            }
-        </tbody>
+      <thead>
+        <tr>
+          {headerConfig.map((c) => <th key={c.label} className='font-bold' scope="col" aria-sort={(sortKey===c.sortKey)?(asc?"ascending":"descending"):"none"}>
+            <button type='button'  onClick={()=>onSort(c.sortKey)}>
+              {c.label}
+              {sortKey===c.sortKey?<span>{asc?"asc":"desc"}</span>:null}
+            </button>
+          </th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          coins.map((coin) => <CoinRow key={coin.id} coin={coin} />)
+        }
+      </tbody>
     </table>
   )
 }

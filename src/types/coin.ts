@@ -23,3 +23,5 @@ export interface marketParams {
     Page?:number;
     perPage?:number;
 }
+
+export type sortType=keyof Pick<Coin,"current_price"|"name"|"market_cap_rank"|"total_volume"|"price_change_percentage_24h"|"market_cap">
