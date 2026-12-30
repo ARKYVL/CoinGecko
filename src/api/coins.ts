@@ -19,7 +19,7 @@ export function getMarkets({Page=1,perPage=20}:marketParams={}):Promise<Coin[]> 
     return request("coins/markets",params)
 }
 
-export async function getCoinChart(id:string,range:ChartRange):Promise<ChartPoint[]>{
+export async function getCoinChart(range:ChartRange,id:string):Promise<ChartPoint[]>{
     const params={
         vs_currency:"usd",
         days:range

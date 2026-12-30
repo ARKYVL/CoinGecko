@@ -1,6 +1,6 @@
 import type { sortType } from "../../types/coin";
 
-
+export const fetchSize = 100;
 
 export const headerConfig:{label:string,sortKey:sortType}[]=[
     {

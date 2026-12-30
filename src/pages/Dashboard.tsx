@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CoinTable } from "../components/coins/CoinTable";
 import { CoinTableSkeleton } from "../components/coins/CoinTableSkeleton";
 import { ErrorState } from "../components/ui/ErrorState";
@@ -8,12 +8,15 @@ import { useDebounce } from "../hooks/useDebounce";
 import { filterCoins, pageCount, pageSlice, sortCoins } from "../utils/helpers";
 import { Pagination } from "../components/Pagination";
 import type { sortType } from "../types/coin";
+import { SearchBar } from "../components/coins/SearchBar";
+import { fetchSize } from "../components/coins/constants";
 
-const fetchSize = 100;
+
 const pageSize: number = 20;
 
 
 export const Dashboard = () => {
+
 
     const [rawSearchText, setRawSearchText] = useState("")
     const [sortKey, setSortKey] = useState<sortType>("market_cap_rank")
@@ -22,6 +25,9 @@ export const Dashboard = () => {
     const debouncedSearch = useDebounce(rawSearchText)
 
     const { data, isLoading, isError, error, refetch } = useCoins({ perPage: fetchSize });
+
+        useEffect(()=>{setCurrPage(1)},[debouncedSearch])
+
 
 
     const filteredSearch = useMemo(() => {
@@ -45,7 +51,7 @@ export const Dashboard = () => {
     }
 
 
-    if (isLoading) return <div><CoinTableSkeleton /></div>
+    if (isLoading) return <div><CoinTableSkeleton rows={pageSize}/></div>
     if (isError) return (
         <ErrorState message={getErrorMessage(error)} onRetry={() => refetch()} />
     )
@@ -54,11 +60,11 @@ export const Dashboard = () => {
 
 
     return (
-        <div>
+        <div className="flex flex-col justify-center align-middle  ">
             Market
-            <CoinTable coins={slicedList} asc={true} sortKey="current_price" onSort={() =>sortHandler(sortKey)} />
+            <SearchBar value={rawSearchText} onChange={setRawSearchText} />
+            {filteredSearch.length>0 && <CoinTable coins={slicedList} asc={sortAsc} sortKey={sortKey} onSort={() =>sortHandler(sortKey)} />}
             <Pagination page={currPage} totalPages={totalPages} onPageChange={setCurrPage} />
         </div>
     )
 }
-

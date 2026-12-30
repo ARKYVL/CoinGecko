@@ -7,7 +7,7 @@ export const CoinTable = ({ coins, sortKey, asc=true, onSort }: { coins: Coin[],
 
 
   return (
-    <table>
+    <table className='border-4 border-amber-400 flex flex-col justify-center align-middle'>
       <thead>
         <tr>
           {headerConfig.map((c) => <th key={c.label} className='font-bold' scope="col" aria-sort={(sortKey===c.sortKey)?(asc?"ascending":"descending"):"none"}>
