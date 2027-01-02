@@ -6,12 +6,13 @@ import App from './App.tsx'
 import { QueryClient,QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { BrowserRouter } from 'react-router-dom'
+import { shouldRetry } from './utils/errors.ts'
 
 const queryClient=new QueryClient({
   defaultOptions:{
     queries:{
       staleTime:60*1000,
-      retry:1,
+      retry:shouldRetry,
       refetchOnWindowFocus:false,
     },
   },

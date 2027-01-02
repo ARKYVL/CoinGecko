@@ -8,3 +8,8 @@ export function getErrorMessage(error:unknown){
     }
     return "Something went wrong"    
 }
+
+export function shouldRetry(failureCount:number,error:unknown):boolean{
+    if(error instanceof ApiError && error.status<500 && error.status>=400) return false
+    return failureCount<1
+}
